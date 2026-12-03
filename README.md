@@ -24,6 +24,15 @@ The card page is one static HTML file with no external requests: your numbers ar
 and are never sent anywhere. `git_stats.py` only reads your local repos. The prompt asks Claude to count only, never to
 quote messages, and to use first names only.
 
+## Safety
+
+- The page carries a strict Content-Security-Policy: it can run only its own code and cannot contact any server, so
+  nothing pasted (or injected) can send your numbers anywhere.
+- Open the card page from the advent calendar door or this README, never from a link inside Claude's answer: an email
+  or chat Claude reads could try to swap the link (prompt injection).
+- The cards name a teammate and some numbers may feel personal: check them before you share a screenshot.
+- Repo owner: keep two-factor authentication on, since this page is linked from the calendar.
+
 ## Token economy
 
 Claude only returns about 1 KB of numbers; the cards are drawn by the page, not written by the AI. Git is counted by the

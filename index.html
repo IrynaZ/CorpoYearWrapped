@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Lock-down: this page may run only its own inline script and styles and may contact nothing (no fetch, no images, no
+     forms, no links loaded). Whatever is pasted or injected cannot send your numbers anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>My 2026 Work Wrapped</title>
 <!-- 2026 Work Wrapped story cards. Self-contained: no external files, nothing is sent anywhere.
      Two ways to use it: (1) open the page and paste Claude's JSON answer (and/or git_stats.py output) into the box;
@@ -98,7 +101,7 @@
 <body>
 <div class="paste" id="paste" hidden><h1>Your 2026 Work Wrapped</h1><p>Paste Claude’s answer below (and the output of git_stats.py, if you ran it). Your cards appear right here.</p>
 <textarea id="pasteText" aria-label="Claude’s answer" spellcheck="false" placeholder='{ "meetings": 486, ... }'></textarea><p class="err" id="pasteErr" role="alert"></p>
-<button id="pasteGo" type="button">Show my cards</button><small>Nothing leaves this page: the cards are made in your browser.</small></div>
+<button id="pasteGo" type="button">Show my cards</button><small>Nothing leaves this page: the cards are made in your browser. Open it only from the advent calendar door, not from a link in a chat.</small></div>
 <div class="deck" id="deck" tabindex="0" role="group" aria-label="My 2026 Work Wrapped"><div class="bars" id="bars" aria-hidden="true"></div><div id="slot"></div></div>
 <div class="navs" id="navs"><button class="nav" id="prev" aria-label="Previous card">‹</button><span class="hint">Tap the card or use the arrow keys</span><button class="nav" id="next" aria-label="Next card">›</button></div>
 <p id="live" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" aria-live="polite"></p>
@@ -225,7 +228,7 @@
       ul.appendChild(li);
     });
     c.appendChild(ul);
-    c.appendChild(el('p', 'snow', '❄ Made with Claude for our advent calendar'));
+    c.appendChild(el('p', 'snow', '❄ Made with Claude for our advent calendar. Check your cards before you share a screenshot.'));
     return c;
   }
   function paint() {
