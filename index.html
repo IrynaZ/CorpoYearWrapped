@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 2026 Work Wrapped</title>
+<!-- 2026 Work Wrapped story cards. Self-contained: no external files, nothing is sent anywhere.
+     Two ways to use it: (1) open the page and paste Claude's JSON answer (and/or git_stats.py output) into the box;
+     (2) fill the JSON in #wrapped-data. Numbers as plain numbers, an estimate as a string starting with ~ (e.g. "~1200"),
+     anything unknown as null. -->
+<script id="wrapped-data" type="application/json">
+{
+  "name": null,
+  "meetings": null,
+  "meeting_hours": null,
+  "declined": null,
+  "busiest_month": null,
+  "earliest": null,
+  "emails_sent": null,
+  "thanks": null,
+  "teams_messages": null,
+  "top_reaction": null,
+  "mute": null,
+  "top_colleague": null,
+  "tickets_closed": null,
+  "bugs": null,
+  "oldest_ticket_days": null,
+  "commits": null,
+  "friday_commits": null,
+  "commit_word": null,
+  "lines_deleted": null,
+  "word_of_year": null,
+  "persona": null,
+  "persona_why": null
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px; background: #f6efe1;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #2b2a33; }
+  .deck { position: relative; width: min(100%, 400px, calc((100vh - 80px) * 9 / 14)); aspect-ratio: 9 / 14; border-radius: 24px; overflow: hidden;
+    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; box-shadow: 0 16px 40px rgb(0 0 0 / .3); outline: none; }
+  .bars { position: absolute; z-index: 3; top: 10px; left: 12px; right: 12px; display: flex; gap: 4px; }
+  .bars i { flex: 1; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .35); }
+  .bars i.on { background: #fff; }
+  .card { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 50px 26px 34px;
+    color: var(--ink); background: var(--bg); isolation: isolate; overflow: hidden; }
+  .card::before, .card::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; background: var(--blob); }
+  .card::before { width: 85%; aspect-ratio: 1; right: -32%; top: -14%; }
+  .card::after { width: 60%; aspect-ratio: 1; left: -24%; bottom: -16%; opacity: .7; }
+  .p0 { --bg: #b3262e; --ink: #fff7e6; --blob: #e04b4b; --hi: #ffd86b; }
+  .p1 { --bg: #1f5b3a; --ink: #f3fff6; --blob: #2f7f52; --hi: #ffd86b; }
+  .p2 { --bg: #f2c14e; --ink: #2b1d0e; --blob: #f7d77f; --hi: #b3262e; }
+  .p3 { --bg: #1d2f5c; --ink: #eef3ff; --blob: #2e4a8a; --hi: #9fd4ff; }
+  .p4 { --bg: #f4e6d0; --ink: #2b2a33; --blob: #ead2ad; --hi: #b3262e; }
+  .p5 { --bg: #5b2a6e; --ink: #fdf2ff; --blob: #7c3d92; --hi: #ffc2e6; }
+  .src { position: absolute; left: 26px; bottom: 16px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+  .top { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(18px, 5.4vw, 22px); font-weight: 700; line-height: 1.25; }
+  .about { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--hi); }
+  .big { display: block; font-family: Georgia, "Times New Roman", serif; font-weight: 800; font-size: clamp(38px, 13vw, 66px); line-height: 1.02;
+    color: var(--hi); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .count { font-size: clamp(48px, 17vw, 84px); }
+  .persona { font-size: clamp(32px, 10vw, 48px); }
+  .line { margin: 0; font-size: clamp(16px, 4.6vw, 19px); line-height: 1.4; }
+  .also { margin: 4px 0 0; padding-top: 10px; border-top: 2px solid color-mix(in srgb, var(--ink) 30%, transparent); font-size: 15px; line-height: 1.4; opacity: .92; }
+  .in > * { animation: rise .5s cubic-bezier(.2, .9, .3, 1) both; }
+  .in > :nth-child(2) { animation-delay: .05s; } .in > :nth-child(3) { animation-delay: .15s; } .in > :nth-child(4) { animation-delay: .25s; }
+  .in > :nth-child(5) { animation-delay: .5s; } .in > :nth-child(6) { animation-delay: .7s; }
+  .in.card { animation: wipe .45s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes wipe { from { clip-path: circle(0 at 85% 15%); } to { clip-path: circle(150% at 85% 15%); } }
+  .cover { --bg: linear-gradient(160deg, #1d2f5c, #b3262e); --ink: #fff; --blob: rgb(255 255 255 / .08); --hi: #ffd86b; text-align: left; }
+  .cover .big { font-size: clamp(44px, 14vw, 70px); }
+  .sum { --bg: linear-gradient(160deg, #b3262e, #5b2a6e 55%, #1d2f5c); --ink: #fff; --blob: rgb(255 255 255 / .08); --hi: #ffd86b; justify-content: flex-start; gap: 12px; padding-top: 44px; }
+  .sum .persona { font-size: clamp(24px, 7.4vw, 32px); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .grid li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; background: rgb(255 255 255 / .12); }
+  .grid b { font-family: Georgia, serif; font-size: clamp(19px, 6vw, 25px); line-height: 1.1; overflow-wrap: anywhere; }
+  .grid span { font-size: 12px; opacity: .85; }
+  .snow { margin-top: auto; font-size: 13px; opacity: .8; }
+  .navs { display: flex; align-items: center; gap: 14px; width: min(100%, 400px); }
+  .nav { display: grid; place-items: center; width: 42px; height: 42px; border: 1.5px solid rgb(43 42 51 / .25); border-radius: 50%; background: #fff; font-size: 20px; cursor: pointer; color: inherit; }
+  .nav:disabled { opacity: .35; cursor: default; }
+  .hint { flex: 1; text-align: center; font-size: 13px; opacity: .7; }
+  .paste { display: flex; flex-direction: column; gap: 12px; width: min(100%, 520px); padding: 22px; border-radius: 20px; color: #fff;
+    background: linear-gradient(160deg, #1d2f5c, #b3262e); box-shadow: 0 16px 40px rgb(0 0 0 / .3); }
+  .paste h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(26px, 7vw, 36px); line-height: 1.1; color: #ffd86b; }
+  .paste p { margin: 0; line-height: 1.45; }
+  .paste textarea { width: 100%; min-height: 180px; padding: 10px 12px; border: 0; border-radius: 12px; font: 13px/1.45 ui-monospace, Consolas, monospace; resize: vertical; }
+  .paste button { align-self: flex-start; padding: 11px 22px; border: 0; border-radius: 999px; background: #ffd86b; color: #2b1d0e; font: inherit; font-weight: 700; cursor: pointer; }
+  .paste .err { color: #ffd0d0; font-size: 14px; }
+  .paste small { opacity: .8; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .in > *, .in.card { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="paste" id="paste" hidden><h1>Your 2026 Work Wrapped</h1><p>Paste Claude’s answer below (and the output of git_stats.py, if you ran it). Your cards appear right here.</p>
+<textarea id="pasteText" aria-label="Claude’s answer" spellcheck="false" placeholder='{ "meetings": 486, ... }'></textarea><p class="err" id="pasteErr" role="alert"></p>
+<button id="pasteGo" type="button">Show my cards</button><small>Nothing leaves this page: the cards are made in your browser.</small></div>
+<div class="deck" id="deck" tabindex="0" role="group" aria-label="My 2026 Work Wrapped"><div class="bars" id="bars" aria-hidden="true"></div><div id="slot"></div></div>
+<div class="navs" id="navs"><button class="nav" id="prev" aria-label="Previous card">‹</button><span class="hint">Tap the card or use the arrow keys</span><button class="nav" id="next" aria-label="Next card">›</button></div>
+<p id="live" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)" aria-live="polite"></p>
+<script>
+(function () {
+  var D = {};
+  try { D = JSON.parse(document.getElementById('wrapped-data').textContent) || {}; } catch (e) { D = {}; }
+  function hasAny(o) { return !!o && Object.keys(o).some(function (k) { return k !== 'name' && o[k] !== null && o[k] !== '' && o[k] !== undefined; }); }
+  // every {...} object in a pasted text (Claude's answer, git_stats.py output, code fences around them), merged; nulls never overwrite
+  function readPasted(text) {
+    var out = {}, depth = 0, start = -1, inStr = false, esc = false;
+    for (var p = 0; p < text.length; p++) {
+      var ch = text[p];
+      if (inStr) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inStr = false; continue; }
+      if (ch === '"' && depth > 0) { inStr = true; continue; }
+      if (ch === '{') { if (depth === 0) start = p; depth++; }
+      else if (ch === '}' && depth > 0 && --depth === 0) {
+        try {
+          var o = JSON.parse(text.slice(start, p + 1));
+          if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (o[k] !== null && o[k] !== undefined && o[k] !== '') out[k] = o[k]; });
+        } catch (e) { /* not JSON, skip */ }
+      }
+    }
+    return out;
+  }
+  function pasteScreen() {
+    var box = document.getElementById('paste'), ta = document.getElementById('pasteText'), err = document.getElementById('pasteErr');
+    document.getElementById('deck').hidden = true; document.getElementById('navs').hidden = true; box.hidden = false;
+    document.getElementById('pasteGo').addEventListener('click', function () {
+      var o = readPasted(ta.value);
+      if (!hasAny(o)) { err.textContent = 'No numbers found yet. Paste Claude’s whole answer, including the { ... } part.'; ta.focus(); return; }
+      D = o; box.hidden = true; document.getElementById('deck').hidden = false; document.getElementById('navs').hidden = false;
+      run(); document.getElementById('deck').focus();
+    });
+  }
+  // value -> { n, approx } for numbers, { text } for words, null when unknown
+  function val(k) {
+    var v = D[k];
+    if (v === null || v === undefined || v === '' || v === '-') return null;
+    if (typeof v === 'number') return isFinite(v) ? { n: v, approx: false } : null;
+    var s = String(v).trim();
+    var num = s.replace(/(\d)[,\s'](?=\d{3}\b)/g, '$1').match(/^(~|≈|about\s*)?(\d+(\.\d+)?)$/i);
+    if (num) return { n: Number(num[2]), approx: !!num[1] };
+    return { text: s.slice(0, 140) };
+  }
+  function fmt(v) { return v.text !== undefined ? v.text : Math.round(v.n).toLocaleString('en-GB'); }
+  function fill(tpl) {
+    return tpl.replace(/\{(\w+)\}/g, function (_, k) {
+      if (k === 'days') { var h = val('meeting_hours'); return h && h.n ? Math.max(1, Math.round(h.n / 8)).toLocaleString('en-GB') : ''; }
+      var v = val(k); return v ? fmt(v) : '';
+    });
+  }
+  var CARDS = [
+    { key: 'meetings', num: 1, src: 'Outlook', top: 'This year you sat in', line: 'meetings.', also: ['meeting_hours', 'That’s {meeting_hours} hours, about {days} full working days.'] },
+    { key: 'declined', num: 1, src: 'Outlook', top: 'You bravely declined', line: 'meetings. Focus time says thank you.' },
+    { key: 'busiest_month', src: 'Outlook', top: 'Your busiest month', line: 'Your calendar looked like Tetris on level 9.' },
+    { key: 'earliest', src: 'Outlook', top: 'Your earliest meeting started at', line: 'Someone had to be there. It was you.' },
+    { key: 'emails_sent', num: 1, src: 'Outlook', top: 'You sent', line: 'emails.', also: ['thanks', 'And said thank you {thanks} times. Manners!'] },
+    { key: 'teams_messages', num: 1, src: 'Teams', top: 'In Teams chats you wrote', line: 'messages. Some of them were just “+1”.' },
+    { key: 'top_reaction', src: 'Teams', top: 'Your go-to reaction', line: 'Said more than a thousand words.' },
+    { key: 'mute', num: 1, src: 'Teams', top: '“You’re on mute” moments', line: 'We all heard nothing. Twice.' },
+    { key: 'top_colleague', src: 'Teams', top: 'Your most-chatted teammate', line: 'Send them a Christmas card. They’ve earned it.' },
+    { key: 'tickets_closed', num: 1, src: 'Jira', top: 'You closed', line: 'Jira tickets.', also: ['bugs', '{bugs} of them were bugs. Squashed.'] },
+    { key: 'oldest_ticket_days', num: 1, src: 'Jira', top: 'The oldest ticket you finally closed was', line: 'days old. Patience is a virtue.' },
+    { key: 'commits', num: 1, src: 'Git', top: 'You pushed', line: 'commits.', also: ['friday_commits', '{friday_commits} of them on a Friday after 18:00. We won’t tell anyone.'] },
+    { key: 'commit_word', quote: 1, src: 'Git', top: 'Your favourite commit message word', line: 'A whole year in one word.' },
+    { key: 'lines_deleted', num: 1, src: 'Git', top: 'You deleted', line: 'lines of code. The best code is no code.' },
+    { key: 'word_of_year', quote: 1, src: 'Claude', top: 'Your word of the year', line: 'Claude read the signs.' },
+    { key: 'persona', big: 1, src: 'Claude', top: 'Your 2026 work persona', line: '{persona_why}' },
+  ];
+  var SUMMARY = [['meetings', 'meetings'], ['emails_sent', 'emails'], ['teams_messages', 'Teams messages'], ['tickets_closed', 'tickets closed'],
+    ['commits', 'commits'], ['top_reaction', 'go-to reaction'], ['word_of_year', 'word of the year'], ['busiest_month', 'busiest month']];
+  function run() {
+  var cards = CARDS.filter(function (c) { var v = val(c.key); return v && (!c.num || v.n !== undefined); });
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var total = cards.length + 2, i = 0, raf = 0;
+  var deck = document.getElementById('deck'), bars = document.getElementById('bars'), slot = document.getElementById('slot');
+  var prev = document.getElementById('prev'), next = document.getElementById('next'), live = document.getElementById('live');
+  for (var b = 0; b < total; b++) bars.appendChild(document.createElement('i'));
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function countUp(node, n) {
+    var end = Math.round(n);
+    if (reduced || end < 10) { node.textContent = end.toLocaleString('en-GB'); return; }
+    var t0 = performance.now();
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / 1100);
+      node.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-GB');
+      if (p < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  function cover() {
+    var c = el('article', 'card cover in');
+    var name = val('name');
+    c.appendChild(el('p', 'top', name ? name.text + ', this was your' : 'This was your'));
+    c.appendChild(el('span', 'big', '2026 at work'));
+    c.appendChild(el('p', 'line', 'Meetings, messages, tickets and commits. Tap to unwrap it.'));
+    c.appendChild(el('span', 'src', 'Work Wrapped'));
+    return c;
+  }
+  function card(cd, k) {
+    var v = val(cd.key), c = el('article', 'card p' + (k % 6) + ' in');
+    c.appendChild(el('span', 'src', cd.src));
+    c.appendChild(el('p', 'top', cd.top));
+    if (v.approx) c.appendChild(el('span', 'about', 'about'));
+    var big = el('span', 'big' + (cd.num ? ' count' : '') + (cd.big ? ' persona' : ''));
+    if (cd.num) countUp(big, v.n); else big.textContent = cd.quote ? '“' + v.text + '”' : v.text;
+    c.appendChild(big);
+    var line = fill(cd.line).trim();
+    if (line) c.appendChild(el('p', 'line', line));
+    if (cd.also && val(cd.also[0])) c.appendChild(el('p', 'also', fill(cd.also[1])));
+    return c;
+  }
+  function summary() {
+    var c = el('article', 'card sum in');
+    var name = val('name');
+    c.appendChild(el('p', 'top', (name ? name.text + '’s ' : 'My ') + '2026 Work Wrapped'));
+    var p = val('persona');
+    if (p) c.appendChild(el('p', 'big persona', p.text));
+    var ul = el('ul', 'grid');
+    SUMMARY.filter(function (s) { return val(s[0]); }).slice(0, 6).forEach(function (s) {
+      var v = val(s[0]), li = el('li');
+      li.appendChild(el('b', '', (v.approx ? '~' : '') + fmt(v)));
+      li.appendChild(el('span', '', s[1]));
+      ul.appendChild(li);
+    });
+    c.appendChild(ul);
+    c.appendChild(el('p', 'snow', '❄ Made with Claude for our advent calendar'));
+    return c;
+  }
+  function paint() {
+    cancelAnimationFrame(raf);
+    for (var k = 0; k < bars.children.length; k++) bars.children[k].className = k <= i ? 'on' : '';
+    prev.disabled = i === 0; next.disabled = i === total - 1;
+    var c = i === 0 ? cover() : i <= cards.length ? card(cards[i - 1], i - 1) : summary();
+    if (reduced) c.classList.remove('in');
+    while (slot.firstChild) slot.removeChild(slot.firstChild);
+    slot.appendChild(c);
+    live.textContent = 'Card ' + (i + 1) + ' of ' + total + '. ' + c.textContent;
+  }
+  function go(d) { var j = i + d; if (j < 0 || j >= total) return; i = j; paint(); }
+  deck.addEventListener('click', function (e) { var r = deck.getBoundingClientRect(); go(e.clientX - r.left < r.width * 0.33 ? -1 : 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  prev.addEventListener('click', function () { go(-1); });
+  next.addEventListener('click', function () { go(1); });
+  paint();
+  }
+  if (hasAny(D)) run(); else pasteScreen();
+})();
+</script>
+</body>
+</html>
